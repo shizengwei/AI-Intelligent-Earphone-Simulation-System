@@ -1,0 +1,64 @@
+{
+  "devices": [
+    {
+      "id": "earbuds_001",
+      "name": "Soundcore Liberty 4 Pro",
+      "type": "bluetooth",
+      "battery": 85,
+      "signal_strength": -45,
+      "firmware_version": "v2.3.1",
+      "mac_address": "A1:B2:C3:D4:E5:F6",
+      "codec": "LDAC",
+      "noise_cancellation": true
+    },
+    {
+      "id": "earbuds_002",
+      "name": "Anker Soundcore Space A40",
+      "type": "bluetooth",
+      "battery": 62,
+      "signal_strength": -58,
+      "firmware_version": "v1.8.5",
+      "mac_address": "F6:E5:D4:C3:B2:A1",
+      "codec": "AAC",
+      "noise_cancellation": true
+    },
+    {
+      "id": "earbuds_003",
+      "name": "Anker AI Earbuds X1",
+      "type": "wifi",
+      "battery": 95,
+      "signal_strength": -35,
+      "firmware_version": "v3.0.0",
+      "mac_address": "11:22:33:44:55:66",
+      "codec": "aptX Adaptive",
+      "noise_cancellation": true
+    }
+  ],
+  "connection_states": {
+    "disconnected": {
+      "label": "未连接",
+      "color": "#9CA3AF",
+      "icon": "bluetooth-off"
+    },
+    "scanning": {
+      "label": "扫描中",
+      "color": "#60A5FA",
+      "icon": "bluetooth-searching"
+    },
+    "pairing": {
+      "label": "配对中",
+      "color": "#FBBF24",
+      "icon": "bluetooth-connect"
+    },
+    "connected": {
+      "label": "已连接",
+      "color": "#34D399",
+      "icon": "bluetooth-connected"
+    },
+    "error": {
+      "label": "连接失败",
+      "color": "#F87171",
+      "icon": "bluetooth-off"
+    }
+  }
+}

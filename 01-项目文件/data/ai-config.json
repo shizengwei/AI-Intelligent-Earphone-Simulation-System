@@ -1,0 +1,93 @@
+{
+  "ai_config": {
+    "speech_to_text": {
+      "model": "whisper-large-v3",
+      "modelLabel": "Whisper Large V3",
+      "language": "auto",
+      "languages_supported": ["zh", "en", "ja", "ko", "fr", "de", "es"],
+      "accuracy": "98%",
+      "latency_ms": 500
+    },
+    "translation": {
+      "model": "nllb-200",
+      "modelLabel": "No Language Left Behind 200",
+      "source_lang": "auto",
+      "target_lang": "zh",
+      "accuracy": "95%",
+      "latency_ms": 300
+    },
+    "summarization": {
+      "model": "bert-summarizer",
+      "modelLabel": "BERT Extractive Summarizer",
+      "max_length": 150,
+      "min_length": 30,
+      "style": "concise",
+      "styles_available": ["concise", "detailed", "bullet_points"],
+      "latency_ms": 400
+    },
+    "noise_reduction": {
+      "model": "rnnoise",
+      "modelLabel": "RNNoise Neural Net",
+      "reduction_db": 20,
+      "latency_ms": 10
+    }
+  },
+  "processing_modes": {
+    "standard": {
+      "name": "标准模式",
+      "description": "平衡速度与质量",
+      "speed_multiplier": 1.0,
+      "accuracy_modifier": 1.0,
+      "power_consumption": "medium"
+    },
+    "high_accuracy": {
+      "name": "高精度模式",
+      "description": "最佳识别质量，处理时间较长",
+      "speed_multiplier": 1.5,
+      "accuracy_modifier": 1.1,
+      "power_consumption": "high"
+    },
+    "fast": {
+      "name": "快速模式",
+      "description": "最快处理速度，适合实时场景",
+      "speed_multiplier": 0.6,
+      "accuracy_modifier": 0.95,
+      "power_consumption": "low"
+    },
+    "offline": {
+      "name": "离线模式",
+      "description": "完全本地处理，保护隐私",
+      "speed_multiplier": 1.2,
+      "accuracy_modifier": 0.9,
+      "power_consumption": "medium",
+      "privacy_level": "maximum"
+    }
+  },
+  "confidence_thresholds": {
+    "high": {
+      "label": "高置信度",
+      "min": 0.85,
+      "color": "#34D399",
+      "action": "direct_use"
+    },
+    "medium": {
+      "label": "中等置信度",
+      "min": 0.65,
+      "color": "#FBBF24",
+      "action": "review_suggested"
+    },
+    "low": {
+      "label": "低置信度",
+      "min": 0,
+      "color": "#F87171",
+      "action": "manual_review_required"
+    }
+  },
+  "privacy_settings": {
+    "data_retention_days": 30,
+    "encryption": "AES-256",
+    "local_processing_available": true,
+    "cloud_sync_default": false,
+    "anonymization_enabled": true
+  }
+}

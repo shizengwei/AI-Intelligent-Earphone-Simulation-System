@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 智能耳机仿真系统</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-icon">🎧</span>
+        <h1>AI 智能耳机仿真系统</h1>
+      </div>
+      <div class="header-status">
+        <div id="connection-status" class="status-badge disconnected">
+          <span class="icon">bluetooth-off</span> 未连接
+        </div>
+        <div id="connected-device-info" class="device-info">
+          <span class="no-device">暂无设备</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主容器 -->
+  <main class="app-main">
+    <!-- 侧边导航 -->
+    <nav class="side-nav">
+      <button class="nav-item active" data-nav="device">
+        <span class="nav-icon">bluetooth</span>
+        <span class="nav-label">设备连接</span>
+      </button>
+      <button class="nav-item" data-nav="monitor">
+        <span class="nav-icon">monitor</span>
+        <span class="nav-label">设备监控</span>
+      </button>
+      <button class="nav-item" data-nav="capture">
+        <span class="nav-icon">mic</span>
+        <span class="nav-label">语音采集</span>
+      </button>
+      <button class="nav-item" data-nav="ai">
+        <span class="nav-icon">brain</span>
+        <span class="nav-label">AI 处理</span>
+      </button>
+      <button class="nav-item" data-nav="result">
+        <span class="nav-icon">document</span>
+        <span class="nav-label">结果展示</span>
+      </button>
+      <button class="nav-item" data-nav="report">
+        <span class="nav-icon">chart</span>
+        <span class="nav-label">性能报告</span>
+      </button>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="content-area">
+      <!-- 警告提示区 -->
+      <div id="alerts-container" class="alerts-container"></div>
+
+      <!-- 设备连接视图 -->
+      <section id="device" class="view-section active">
+        <div class="view-header">
+          <h2>设备连接</h2>
+          <div class="device-actions">
+            <button class="btn btn-secondary" data-action="reconnect-device">
+              <span class="icon">refresh</span> 一键重连
+            </button>
+            <button class="btn btn-primary" data-action="scan-devices">
+              <span class="icon">bluetooth-searching</span> 扫描设备
+            </button>
+          </div>
+        </div>
+        <div class="view-content">
+          <!-- 连接进度 -->
+          <div id="connection-progress" class="connection-progress" style="display: none;"></div>
+
+          <!-- 设备列表 -->
+          <div id="device-list" class="device-list"></div>
+
+          <!-- 重连提示区 -->
+          <div id="reconnect-hint" class="reconnect-hint" style="display: none;">
+            <p>检测到已配对设备</p>
+            <button class="btn btn-primary" data-action="quick-reconnect">
+              <span class="icon">bluetooth-connected</span> 快速连接
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 设备监控视图 -->
+      <section id="monitor" class="view-section">
+        <div class="view-header">
+          <h2>设备监控</h2>
+        </div>
+        <div class="view-content">
+          <div class="monitor-grid">
+            <div class="status-card">
+              <div class="status-icon battery">
+                <span class="icon">battery</span>
+              </div>
+              <div class="status-info">
+                <h3>电量</h3>
+                <p id="device-battery">--%</p>
+              </div>
+            </div>
+            <div class="status-card">
+              <div class="status-icon signal">
+                <span class="icon">signal</span>
+              </div>
+              <div class="status-info">
+                <h3>信号强度</h3>
+                <p id="device-signal">--</p>
+              </div>
+            </div>
+            <div class="status-card">
+              <div class="status-icon quality">
+                <span class="icon">quality</span>
+              </div>
+              <div class="status-info">
+                <h3>连接质量</h3>
+                <p id="connection-quality">--</p>
+              </div>
+            </div>
+            <div class="status-card">
+              <div class="status-icon firmware">
+                <span class="icon">firmware</span>
+              </div>
+              <div class="status-info">
+                <h3>固件版本</h3>
+                <p id="firmware-version">--</p>
+              </div>
+            </div>
+            <div class="status-card">
+              <div class="status-icon temperature">
+                <span class="icon">🌡️</span>
+              </div>
+              <div class="status-info">
+                <h3>耳机温度</h3>
+                <p id="device-temperature">--</p>
+              </div>
+            </div>
+            <div class="status-card">
+              <div class="status-icon latency">
+                <span class="icon">⚡</span>
+              </div>
+              <div class="status-info">
+                <h3>音频延迟</h3>
+                <p id="audio-latency">--</p>
+              </div>
+            </div>
+          </div>
+          <div class="monitor-info">
+            <h3>设备健康状态</h3>
+            <div class="health-indicator">
+              <div class="health-status" id="health-status">
+                <span class="health-dot"></span>
+                <span class="health-text">未连接</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 语音采集视图 -->
+      <section id="capture" class="view-section">
+        <div class="view-header">
+          <h2>语音采集</h2>
+          <div class="scenario-indicator">
+            <span class="icon">scene</span>
+            <span id="current-scenario">会议模式</span>
+          </div>
+        </div>
+        <div class="view-content">
+          <!-- 场景选择 -->
+          <div class="section-title">选择场景</div>
+          <div id="scenario-list" class="scenario-list"></div>
+
+          <!-- 录音控制 -->
+          <div class="recording-section">
+            <div class="recording-controls">
+              <button class="btn btn-record" data-action="toggle-recording">
+                <span class="icon">mic</span> 开始录音
+              </button>
+              <div id="recording-timer" class="recording-timer">00:00</div>
+            </div>
+            <div id="recording-status" class="recording-indicator">
+              <span class="recording-dot"></span>
+              <span class="recording-text">正在录音...</span>
+            </div>
+
+            <!-- 波形显示 -->
+            <div class="waveform-container">
+              <canvas id="waveform-canvas"></canvas>
+              <div class="volume-meter">
+                <span>音量</span>
+                <div class="volume-bar">
+                  <div id="volume-level" class="volume-fill"></div>
+                </div>
+              </div>
+              <!-- 实时置信度显示 -->
+              <div id="confidence-display" class="confidence-display"></div>
+            </div>
+
+            <!-- 音频参数 -->
+            <div class="audio-params">
+              <div class="param-item">
+                <span class="param-label">采样率</span>
+                <span id="sample-rate" class="param-value">--</span>
+              </div>
+              <div class="param-item">
+                <span class="param-label">位深</span>
+                <span id="bit-depth" class="param-value">--</span>
+              </div>
+              <div class="param-item">
+                <span class="param-label">清晰度</span>
+                <span id="clarity-score" class="param-value">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI 处理视图 -->
+      <section id="ai" class="view-section">
+        <div class="view-header">
+          <h2>AI 智能处理</h2>
+        </div>
+        <div class="view-content">
+          <!-- 处理模式选择 -->
+          <div class="section-title">处理模式</div>
+          <div id="mode-list" class="mode-list"></div>
+
+          <!-- 处理状态 -->
+          <div id="ai-processing-container" class="ai-processing">
+            <div class="processing-status">
+              <div class="processing-animation">
+                <div class="pulse-ring"></div>
+                <span class="icon">brain</span>
+              </div>
+              <div id="ai-progress-text" class="progress-text">等待处理...</div>
+              <div class="progress-bar-container">
+                <div id="ai-progress-bar" class="progress-bar-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI 配置信息 -->
+          <div class="ai-config-info">
+            <h3>AI 模型配置</h3>
+            <div class="config-grid">
+              <div class="config-item">
+                <span class="config-label">语音识别</span>
+                <span class="config-value">Whisper Large V3</span>
+              </div>
+              <div class="config-item">
+                <span class="config-label">翻译引擎</span>
+                <span class="config-value">NLLB-200</span>
+              </div>
+              <div class="config-item">
+                <span class="config-label">摘要模型</span>
+                <span class="config-value">BERT Summarizer</span>
+              </div>
+              <div class="config-item">
+                <span class="config-label">降噪算法</span>
+                <span class="config-value">RNNoise</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 结果展示视图 -->
+      <section id="result" class="view-section">
+        <div class="view-header">
+          <h2>处理结果</h2>
+          <div class="result-actions">
+            <button class="btn btn-secondary" data-action="copy-result">
+              <span class="icon">copy</span> 复制
+            </button>
+            <button class="btn btn-secondary" data-action="export-result" data-format="txt">
+              <span class="icon">download</span> 导出
+            </button>
+            <button class="btn btn-secondary" data-action="share-result">
+              <span class="icon">share</span> 分享
+            </button>
+            <button class="btn btn-danger" data-action="clear-result">
+              <span class="icon">delete</span> 清除
+            </button>
+          </div>
+        </div>
+        <div class="view-content">
+          <!-- 标签页切换 -->
+          <div class="tabs">
+            <button class="tab active" data-tab="transcription">转写文本</button>
+            <button class="tab" data-tab="translation">翻译结果</button>
+            <button class="tab" data-tab="summary">内容摘要</button>
+          </div>
+
+          <!-- 转写内容 -->
+          <div id="transcription-content" class="tab-content active">
+            <div class="empty-state">
+              <span class="icon">document</span>
+              <p>完成 AI 处理后将在此显示转写结果</p>
+            </div>
+          </div>
+
+          <!-- 翻译内容 -->
+          <div id="translation-content" class="tab-content">
+            <div class="empty-state">
+              <span class="icon">translate</span>
+              <p>完成 AI 处理后将在此显示翻译结果</p>
+            </div>
+          </div>
+
+          <!-- 摘要内容 -->
+          <div id="summary-content" class="tab-content">
+            <div class="empty-state">
+              <span class="icon">summarize</span>
+              <p>完成 AI 处理后将在此显示摘要内容</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 性能报告视图 -->
+      <section id="report" class="view-section">
+        <div class="view-header">
+          <h2>性能报告</h2>
+          <button class="btn btn-primary" data-action="generate-report">
+            <span class="icon">refresh</span> 生成报告
+          </button>
+        </div>
+        <div class="view-content">
+          <div id="report-content" class="report-content">
+            <div class="empty-state">
+              <span class="icon">chart</span>
+              <p>点击"生成报告"按钮查看性能分析</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast 提示容器 -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- 连接认证弹窗 -->
+  <div id="auth-modal" class="modal-overlay" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>设备配对认证</h3>
+        <button class="modal-close" data-action="close-modal">
+          <span class="icon">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-animation">
+          <div class="pairing-icon">🔗</div>
+          <div class="pairing-dots">
+            <span class="dot dot-1"></span>
+            <span class="dot dot-2"></span>
+            <span class="dot dot-3"></span>
+          </div>
+        </div>
+        <p class="auth-message">正在与设备建立安全连接...</p>
+        <p class="auth-code" id="auth-code-display">配对码：<span>0000</span></p>
+        <div class="auth-tips">
+          <p>💡 如遇到连接问题，请尝试：</p>
+          <ul>
+            <li>确保耳机在配对模式</li>
+            <li>靠近设备（1 米内）</li>
+            <li>重启蓝牙耳机</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-action="cancel-auth">取消</button>
+        <button class="btn btn-primary" data-action="confirm-auth">确认配对</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 连接成功弹窗 -->
+  <div id="success-modal" class="modal-overlay" style="display: none;">
+    <div class="modal success-modal">
+      <div class="modal-body">
+        <div class="success-animation">
+          <div class="checkmark">✓</div>
+          <div class="success-ring"></div>
+        </div>
+        <h3>连接成功！</h3>
+        <p id="success-device-name">Soundcore Liberty 4 Pro</p>
+        <div class="success-info">
+          <div class="info-item">
+            <span class="info-label">信号强度</span>
+            <span id="success-signal" class="info-value">优秀</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">电量</span>
+            <span id="success-battery" class="info-value">85%</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-action="close-success" style="width: 100%;">
+          开始使用
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 连接失败弹窗 -->
+  <div id="error-modal" class="modal-overlay" style="display: none;">
+    <div class="modal error-modal">
+      <div class="modal-body">
+        <div class="error-animation">
+          <div class="error-icon">✕</div>
+          <div class="error-ring"></div>
+        </div>
+        <h3>连接失败</h3>
+        <p id="error-reason">连接超时，请重试</p>
+        <div class="error-suggestions">
+          <h4>建议操作：</h4>
+          <ul>
+            <li>检查耳机是否在配对模式</li>
+            <li>确保耳机在有效范围内（10 米）</li>
+            <li>尝试重启设备蓝牙</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-action="close-error">关闭</button>
+        <button class="btn btn-primary" data-action="retry-connect">重新连接</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript 模块 -->
+  <script src="js/utils/EventEmitter.js"></script>
+  <script src="js/utils/MockDataGenerator.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/modules/DeviceConnection.js"></script>
+  <script src="js/modules/DeviceMonitor.js"></script>
+  <script src="js/modules/AudioCapture.js"></script>
+  <script src="js/modules/AIProcessing.js"></script>
+  <script src="js/modules/ResultPresentation.js"></script>
+  <script src="js/modules/PerformanceReport.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

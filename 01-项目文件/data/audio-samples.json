@@ -1,0 +1,129 @@
+{
+  "audio_samples": [
+    {
+      "id": "meeting_001",
+      "scenario": "meeting",
+      "scenarioLabel": "会议场景",
+      "duration": 120,
+      "text": "今天我们讨论一下 Q1 的产品规划。首先，我们需要回顾上个季度的销售数据。从数据来看，我们的无线耳机产品线增长了 35%，特别是带降噪功能的高端型号。接下来，让我们讨论新产品 AI 耳机的市场定位。我们认为核心卖点应该是'随时随地可用的 AI 语音助手'。目标用户主要是商务人士和学生群体。",
+      "participants": 3,
+      "language": "zh",
+      "noise_level": "low",
+      "speech_rate": "normal"
+    },
+    {
+      "id": "learning_001",
+      "scenario": "learning",
+      "scenarioLabel": "学习场景",
+      "duration": 60,
+      "text": "Hello, today we will learn about artificial intelligence and its applications in consumer electronics. AI is transforming how we interact with devices. From voice assistants to smart home systems, machine learning algorithms are becoming increasingly sophisticated.",
+      "language": "en",
+      "noise_level": "low",
+      "speech_rate": "slow"
+    },
+    {
+      "id": "office_001",
+      "scenario": "office",
+      "scenarioLabel": "办公场景",
+      "duration": 45,
+      "text": "请帮我创建一个明天上午 10 点的会议提醒，参会人员包括张三、李四和王五。会议主题是产品评审会。另外，预定 A302 会议室，需要准备投影仪和白板。",
+      "language": "zh",
+      "noise_level": "medium",
+      "speech_rate": "fast"
+    },
+    {
+      "id": "daily_001",
+      "scenario": "daily",
+      "scenarioLabel": "日常场景",
+      "duration": 180,
+      "text": "今天的播客内容主要讨论了科技行业的最新趋势。主持人首先提到了 AI 技术的发展，特别是大语言模型在日常生活中的应用。然后他们讨论了智能穿戴设备的未来，包括智能手表、智能眼镜和无线耳机。专家认为，未来的耳机将不仅仅是音频设备，更是个人 AI 助手的重要载体。",
+      "language": "zh",
+      "noise_level": "medium",
+      "speech_rate": "normal"
+    },
+    {
+      "id": "meeting_002",
+      "scenario": "meeting",
+      "scenarioLabel": "会议场景",
+      "duration": 90,
+      "text": "下面有请技术负责人李明为我们介绍新耳机的技术亮点。我们的耳机采用了最新的蓝牙 5.3 技术，支持 LDAC 高清音频编码。AI 芯片采用了专门为语音处理优化的 NPU，可以在本地完成大部分语音识别任务，大大降低延迟。降噪方面，我们使用了混合主动降噪技术，可以实现最高 45dB 的降噪深度。",
+      "participants": 5,
+      "language": "zh",
+      "noise_level": "low",
+      "speech_rate": "normal"
+    },
+    {
+      "id": "learning_002",
+      "scenario": "learning",
+      "scenarioLabel": "学习场景",
+      "duration": 75,
+      "text": "今日は日本語の勉強を続けましょう。今日はビジネス会話の練習をします。まず、自己紹介から始めます。はじめまして、私はアンカーイノベーションの王と申します。どうぞよろしくお願いいたします。",
+      "language": "ja",
+      "noise_level": "low",
+      "speech_rate": "slow"
+    }
+  ],
+  "scenarios": {
+    "meeting": {
+      "name": "会议模式",
+      "icon": "👥",
+      "description": "多人会议记录，支持说话人区分",
+      "aiConfig": {
+        "transcription": true,
+        "translation": false,
+        "summary": true,
+        "speaker_diarization": true
+      }
+    },
+    "learning": {
+      "name": "学习模式",
+      "icon": "📚",
+      "description": "外语学习翻译，实时字幕显示",
+      "aiConfig": {
+        "transcription": true,
+        "translation": true,
+        "summary": false,
+        "vocabulary_extraction": true
+      }
+    },
+    "office": {
+      "name": "办公模式",
+      "icon": "💼",
+      "description": "语音助手指令，任务自动提取",
+      "aiConfig": {
+        "transcription": true,
+        "translation": false,
+        "summary": false,
+        "action_items_extraction": true
+      }
+    },
+    "daily": {
+      "name": "日常模式",
+      "icon": "🏠",
+      "description": "日常生活记录，重点内容提取",
+      "aiConfig": {
+        "transcription": true,
+        "translation": false,
+        "summary": true,
+        "highlights_extraction": true
+      }
+    }
+  },
+  "noise_environments": {
+    "quiet": {
+      "label": "安静环境",
+      "noise_floor": -60,
+      "description": "办公室、书房等安静环境"
+    },
+    "moderate": {
+      "label": "中等噪音",
+      "noise_floor": -45,
+      "description": "咖啡厅、客厅等有一定背景音的环境"
+    },
+    "noisy": {
+      "label": "嘈杂环境",
+      "noise_floor": -30,
+      "description": "地铁、街道等高噪音环境"
+    }
+  }
+}
